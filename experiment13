@@ -1,0 +1,53 @@
+#include <iostream>
+using namespace std;
+
+// --- Part 1: Function Overloading ---
+class Calculator {
+public:
+    int add(int a, int b) {
+        return a + b;
+    }
+    double add(double a, double b) {
+        return a + b;
+    }
+    int add(int a, int b, int c) {
+        return a + b + c;
+    }
+};
+
+// --- Part 2: Operator Overloading ---
+class Distance {
+    int feet, inches;
+public:
+    Distance(int f = 0, int i = 0) : feet(f), inches(i) {}
+
+    Distance operator+(const Distance& d) {
+        Distance temp;
+        temp.inches = inches + d.inches;
+        temp.feet = feet + d.feet + (temp.inches / 12);
+        temp.inches %= 12;
+        return temp;
+    }
+
+    void display() {
+        cout << feet << " feet " << inches << " inches" << endl;
+    }
+};
+
+int main() {
+    // Function Overloading Demo
+    Calculator calc;
+    cout << "Sum (2 ints): " << calc.add(5, 10) << endl;
+    cout << "Sum (2 doubles): " << calc.add(4.5, 3.2) << endl;
+    cout << "Sum (3 ints): " << calc.add(1, 2, 3) << endl;
+
+    cout << endl;
+
+    // Operator Overloading Demo
+    Distance d1(5, 8), d2(3, 7);
+    Distance d3 = d1 + d2;
+    cout << "Total Distance: ";
+    d3.display();
+
+    return 0;
+}
