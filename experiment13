@@ -1,7 +1,6 @@
 #include <iostream>
 using namespace std;
 
-// --- Part 1: Function Overloading ---
 class Calculator {
 public:
     int add(int a, int b) {
