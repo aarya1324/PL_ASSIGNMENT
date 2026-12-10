@@ -1,0 +1,62 @@
+#include <iostream>
+using namespace std;
+
+class Shape {
+public:
+    // Virtual function enables dynamic binding and runtime polymorphism
+    virtual void draw() {
+        cout << "Drawing a generic shape." << endl;
+    }
+    virtual void area() {
+        cout << "Area calculation not defined for generic shape." << endl;
+    }
+    virtual ~Shape() {}
+};
+
+class Circle : public Shape {
+    double radius;
+public:
+    Circle(double r) : radius(r) {}
+
+    // Function overriding
+    void draw() override {
+        cout << "Drawing a Circle." << endl;
+    }
+    void area() override {
+        cout << "Circle Area: " << 3.14159 * radius * radius << endl;
+    }
+};
+
+class Square : public Shape {
+    double side;
+public:
+    Square(double s) : side(s) {}
+
+    // Function overriding
+    void draw() override {
+        cout << "Drawing a Square." << endl;
+    }
+    void area() override {
+        cout << "Square Area: " << side * side << endl;
+    }
+};
+
+int main() {
+    Shape* shapePtr; // Base class pointer
+
+    Circle c(5.0);
+    Square s(4.0);
+
+    // Runtime polymorphism: resolving calls at runtime based on object type
+    shapePtr = &c;
+    shapePtr->draw();
+    shapePtr->area();
+
+    cout << endl;
+
+    shapePtr = &s;
+    shapePtr->draw();
+    shapePtr->area();
+
+    return 0;
+}
